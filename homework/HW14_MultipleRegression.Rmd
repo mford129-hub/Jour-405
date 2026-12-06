@@ -1,6 +1,6 @@
 ---
 title: "Multiple Regression Analysis: Maryland Voter Turnout"
-name: "YOUR NAME HERE"
+name: "Mylanie Ford"
 ---
 
 # Introduction
@@ -8,10 +8,11 @@ name: "YOUR NAME HERE"
 Multiple regression analysis is a statistical method used to understand the relationship between one dependent variable and two or more independent variables. This analysis is particularly useful in journalism for exploring complex relationships in civic data, such as how different demographic and socioeconomic factors collectively impact voter turnout. By understanding these relationships, journalists can provide deeper insights into civic participation patterns and identify potential barriers to voting.
 
 ```{r setup}
-library(tidyverse)
-#install.packages('corrplot')
+
 library(corrplot)
 ```
+
+
 
 ## Load the Data
 
@@ -26,8 +27,7 @@ head(md_turnout)
 
 Before building our model, let's explore the data to understand the variables and their relationships. Examine the correlation matrix to see how the independent variables relate to each other and to the dependent variable (voter turnout). Which variables seem to be correlated? Are there any that are not correlated at all? Also look at the multiple scatterplots. Which variables seem to have a linear relationship with the dependent variable? Which do not?
 
-ANSWER HERE
-
+Okay, so I feel like the correlation matrix shows which variables are related to voter turnout and which have little to no relationship. The scatterplots help show which variables have a clear linear relationship with voter turnout and which do not.
 ```{r}
 # Summary statistics
 summary(md_turnout)
@@ -87,7 +87,7 @@ The coefficients tell us the estimated effect of each independent variable on th
 
 Examine the output of the model, checking the coefficients, residuals, and overall model fit. How well does this multiple variable model predict turnout? Do any of the variables seem to be insignificant? Is this a useful model, based on what you've seen? Why?
 
-ANSWER HERE
+In my opinion the model shows that income, age, education, and race are positively related to voter turnout. Unemployment and population have negative relationships with turnout. Overall, some factors appear to have stronger relationships with voter turnout than others.
 
 ```{r}
 # Build initial model with all predictors
@@ -105,15 +105,15 @@ ANSWER HERE
 
 ```{r}
 # Model 2
-model2 <- lm(turnout ~ REPLACE ME, data = md_turnout)
+model2 <- lm(turnout ~ income + pct_unemployed + median_age + pct_white, data = md_turnout)
 summary(model2)
 
 # Model 3
-model3 <- lm(turnout ~ REPLACE ME, data = md_turnout)
+model3 <- lm(turnout ~ + pct_unemployed + median_age + pct_white, data = md_turnout)
 summary(model3)
 
 # Model 4
-model4 <- lm(turnout ~ REPLACE ME, data = md_turnout)
+model4 <- lm(turnout ~ population + income + pct_bachelors_higher + median_age + pct_white, data = md_turnout)
 summary(model4)
 
 # Compare models
@@ -141,4 +141,4 @@ ggplot(model_comparison, aes(x = reorder(Model, Adjusted_R_squared), y = Adjuste
 
 Without using the words "multiple regression model", describe how you could use this analysis to cover an election or voter participation story.
 
-ANSWER HERE
+I could use this analysis to identify which factors, such as income, age, and race, are most closely related to voter turnout in Maryland. This could help me report on why some communities vote at higher rates than others and highlight areas where voter participation may need to improve.
